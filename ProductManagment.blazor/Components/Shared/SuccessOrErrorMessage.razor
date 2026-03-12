@@ -1,0 +1,25 @@
+﻿@using ProductManagment.API.Shared
+<div class="alert alert-@alertClass mt-3" role="alert">
+    @Message
+
+    <button type="button"
+        @onclick="async () => await HideModalCallback.InvokeAsync()"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+    </button>
+</div>
+
+@code {
+    [Parameter]
+    public Result APIResult { get; set; } = Result.Success();
+    [Parameter]
+    public string SuccessMesage { get; set; } = string.Empty;
+    [Parameter]
+    public EventCallback HideModalCallback { get; set; }
+
+
+    protected string Message => APIResult.IsSuccess ? SuccessMesage : APIResult.ErrorMessage;
+    protected string alertClass => APIResult.IsSuccess ? "success" : "danger";
+
+}

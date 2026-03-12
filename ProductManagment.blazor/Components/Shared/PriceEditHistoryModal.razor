@@ -1,0 +1,34 @@
+﻿@using ProductManagment.Shared.DTOs
+
+<ProductManagment.blazor.Components.Shared.Modal @ref="ViewPriceHistoryModal" Title="Price Edit History">
+    <ChildContent>
+        <h4 class="mb-2">@CurrentViewHistoryProduct.Name</h4>
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Date Updated</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var priceHistory in CurrentViewHistoryProduct.PriceHistory)
+                {
+                    <tr>
+                        <td>@priceHistory.Date</td>
+                        <td>@priceHistory.Price.ToUKPricingDisplay()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </ChildContent>
+    <FooterContent>
+        <button class="btn btn-primary" @onclick="() => ViewPriceHistoryModal.Close()">Close</button>
+    </FooterContent>
+</ProductManagment.blazor.Components.Shared.Modal>
+
+@code {
+    [Parameter]
+    public GetProductDTO CurrentViewHistoryProduct { get; set; } = new();
+    protected Modal ViewPriceHistoryModal { get; set; } = new();
+    public void Show() => ViewPriceHistoryModal.Show();
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ProductManagment.API/ProductManagment.API.csproj" />
+  <Project Path="ProductManagment.blazor/ProductManagment.blazor.csproj" />
+  <Project Path="ProductManagment.Shared/ProductManagment.Shared.csproj" />
+  <Project Path="ProductManagment.Tests/ProductManagment.Tests.csproj" />
+</Solution>

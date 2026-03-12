@@ -1,0 +1,28 @@
+﻿@using System.Globalization
+@using ProductManagment.Shared.DTOs
+@using ProductManagment.blazor.Components.Shared
+<tr>
+    <td>@Product.Name</td>
+    <td>@Product.Price.ToUKPricingDisplay()</td>
+    <td>@Product.LastUpdated</td>
+    <td>
+        <button class="btn btn-primary" @onclick="async () => await UpdatePriceCallback.InvokeAsync(Product)">Update Price</button>
+        <button class="btn btn-primary" @onclick="async () => await DiscountProductCallback.InvokeAsync(Product)">Apply Discount</button>
+        <button class="btn btn-secondary" @onclick="async () => await ViewHistoryCallback.InvokeAsync(Product)">View History</button>
+    </td>
+</tr>
+
+@code {
+    [Parameter]
+    public required GetProductsDTO Product { get; set; }
+
+    [Parameter]
+    public EventCallback<GetProductsDTO> UpdatePriceCallback { get; set; }
+
+    [Parameter]
+    public EventCallback<GetProductsDTO> DiscountProductCallback { get; set; }
+
+    [Parameter]
+    public EventCallback<GetProductsDTO> ViewHistoryCallback { get; set; }
+
+}

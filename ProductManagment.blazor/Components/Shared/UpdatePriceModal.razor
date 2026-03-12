@@ -1,0 +1,51 @@
+﻿@using ProductManagment.Shared
+@using ProductManagment.Shared.DTOs
+
+<ProductManagment.blazor.Components.Shared.Modal @ref="UpdatePriceModalRef" Title="Update Price">
+    <ChildContent>
+        <h4 class="mb-2">@CurrentUpdatePriceProduct.Name</h4>
+        <label for="priceInput" class="form-label">Price</label>
+        <input id="priceInput"
+               type="number"
+               step="0.01"
+               class="form-control"
+               @bind="newPrice"
+               @bind:event="oninput" />
+
+        @if (!IsValidPrice)
+        {
+            <div class="alert alert-danger mt-3" role="alert">
+                <p>The price has to be at least @Constants.MinimunPrice.ToUKPricingDisplay()</p>
+            </div>
+        }
+
+    </ChildContent>
+    <FooterContent>
+        <button class="btn btn-primary" disabled="@DisableUpdatePriceButton" @onclick="ConfirmPrice">Confirm New Price</button>
+        <button class="btn btn-secondary" @onclick="() => UpdatePriceModalRef.Close()">Cancel</button>
+    </FooterContent>
+</ProductManagment.blazor.Components.Shared.Modal>
+
+@code {
+
+    [Parameter]
+    public EventCallback<decimal> ConfirmNewPriceCallBack { get; set; }
+    protected Modal UpdatePriceModalRef { get; set; } = new();
+    protected GetProductsDTO CurrentUpdatePriceProduct { get; set; } = new();
+    protected decimal newPrice { get; set; }
+
+    protected bool DisableUpdatePriceButton => !IsValidPrice;
+    protected bool IsValidPrice => newPrice >= Constants.MinimunPrice;
+    public void Show(GetProductsDTO product)
+    {
+        CurrentUpdatePriceProduct = product;
+        newPrice = product.Price;
+        UpdatePriceModalRef.Show();
+    }
+
+    public async Task ConfirmPrice()
+    {
+        await ConfirmNewPriceCallBack.InvokeAsync(newPrice);
+        UpdatePriceModalRef.Close();
+    }
+}

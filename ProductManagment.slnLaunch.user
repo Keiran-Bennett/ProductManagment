@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ProductManagment.API\\ProductManagment.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ProductManagment.blazor\\ProductManagment.blazor.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

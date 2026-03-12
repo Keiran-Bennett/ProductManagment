@@ -1,0 +1,54 @@
+﻿@using ProductManagment.Shared
+@using ProductManagment.Shared.DTOs
+
+<ProductManagment.blazor.Components.Shared.Modal @ref="ApplyDiscountModalRef" Title="Apply Discount">
+    <ChildContent>
+        <h4 class="mb-2">@ApplyDiscountProduct.Name</h4>
+        <label for="priceInput" class="form-label">Discount (%)</label>
+        <input id="priceInput"
+               type="number"
+               step="0.01"
+               class="form-control mb-2"
+               @bind="DiscountAmount"
+               @bind:event="oninput" />
+        Off <span class="fw-bold">@ApplyDiscountProduct.Price.ToUKPricingDisplay()</span>
+
+        @if (!IsDiscountValid)
+        {
+            <div class="alert alert-danger mt-3" role="alert">
+                <p>Discount percentage must be in between @Constants.MininumDiscount% and @Constants.MaxinumDiscount%</p>
+            </div>
+        }
+
+    </ChildContent>
+    <FooterContent>
+        <button class="btn btn-primary" disabled="@DisableConfirmDiscountButton" @onclick="ConfirmDiscount">Confirm Discount</button>
+        <button class="btn btn-secondary" @onclick="() => ApplyDiscountModalRef.Close()">Cancel</button>
+    </FooterContent>
+</ProductManagment.blazor.Components.Shared.Modal>
+
+@code {
+
+    [Parameter]
+    public EventCallback<decimal> ApplyDiscountPriceCallBack { get; set; }
+
+    protected Modal ApplyDiscountModalRef { get; set; } = new();
+    protected GetProductsDTO ApplyDiscountProduct { get; set; } = new();
+    protected decimal DiscountAmount { get; set; } = 1.00m;
+
+    protected bool DisableConfirmDiscountButton => !IsDiscountValid;
+    protected bool IsDiscountValid => DiscountAmount >= Constants.MininumDiscount && DiscountAmount <= Constants.MaxinumDiscount;
+
+
+    public void Show(GetProductsDTO product)
+    {
+        ApplyDiscountProduct = product;
+        ApplyDiscountModalRef.Show();
+    }
+
+    public async Task ConfirmDiscount()
+    {
+        await ApplyDiscountPriceCallBack.InvokeAsync(DiscountAmount);
+        ApplyDiscountModalRef.Close();
+    }
+}

@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+packages/
+node_modules/
+appsettings.Development.json
